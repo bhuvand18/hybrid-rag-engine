@@ -1,0 +1,25 @@
+# Secrets
+.env
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+.pytest_cache/
+.coverage
+htmlcov/
+
+# Data / artifacts (keep folders, ignore content)
+data/raw/*.pdf
+data/chroma/
+data/processed/
+!data/raw/.gitkeep
+
+# Model caches
+.cache/
+huggingface/
+
+# OS / IDE
+.DS_Store
+.idea/

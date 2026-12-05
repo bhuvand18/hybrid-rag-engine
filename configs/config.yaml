@@ -1,0 +1,49 @@
+project:
+  name: hybrid-rag-engine
+
+paths:
+  raw_pdf_dir: data/raw
+  chroma_dir: data/chroma
+  results_dir: results
+
+ingestion:
+  chunk_size: 800
+  chunk_overlap: 120
+  min_chunk_chars: 40
+  separators: ["\n\n", "\n", ". ", "? ", "! ", "; ", ", ", " ", ""]
+  header_margin_ratio: 0.08
+  footer_margin_ratio: 0.08
+  repeat_threshold: 0.4
+  min_pages_for_repeat: 3
+
+embedding:
+  model_name: BAAI/bge-small-en-v1.5
+  query_instruction: "Represent this sentence for searching relevant passages: "
+  batch_size: 32
+  normalize: true
+
+retrieval:
+  collection_name: pdf_chunks
+  dense_top_k: 20
+  bm25_top_k: 20
+  rrf_k: 60
+  fused_top_k: 20
+
+reranker:
+  model_name: BAAI/bge-reranker-base
+  top_n: 5
+  batch_size: 16
+
+generation:
+  model: llama-3.3-70b-versatile
+  temperature: 0.0
+  max_tokens: 700
+  refusal_message: "I could not find this information in the provided documents."
+
+evaluation:
+  output_file: results/benchmark.md
+  k_values: [1, 3, 5]
+
+api:
+  host: 0.0.0.0
+  port: 8000
